@@ -1,6 +1,8 @@
 # Stock Analyst
 
-Three-part automation stack for Indian market monitoring:
+Three-part automation stack for Indian market monitoring.
+
+These are example agents/services that can be installed into a local `agent-framework` runtime.
 
 1. `agents/nse-news-digest`
 - Collects NSE announcements + business/geopolitical/commodity headlines.
@@ -28,6 +30,7 @@ How registration works:
 - These agents are discovered by `spawn.py` from `<framework-root>/agents/*/agent.json`.
 - There is no separate global `claude`/`codex` agent registration command in this project.
 - So "install" means copying agent folders into the same `agent-framework` that your `spawn.py` uses.
+- If `spawn.py` is missing, installer bootstraps a bundled example framework runtime (`framework/`) into your target root.
 
 Examples:
 ```bash
@@ -42,9 +45,9 @@ Examples:
 ```
 
 macOS note:
-- If you run `./install.sh` on Mac, it will copy files to `~/capabilities/agent-framework` by default.
-- That only works if your real `spawn.py` and runtime live there.
-- If your framework is elsewhere, pass `--framework-root` explicitly.
+- If you run `./install.sh` on Mac, default target is `~/capabilities/agent-framework`.
+- If that path has no framework runtime yet, installer will place bundled `spawn.py` + support files there.
+- If you already use another framework location, pass `--framework-root` explicitly.
 
 ### A) NSE News Digest
 ```bash

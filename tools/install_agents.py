@@ -18,6 +18,7 @@ from pathlib import Path
 DEFAULT_FRAMEWORK_ROOT = Path.home() / "capabilities" / "agent-framework"
 AGENTS = ["nse-news-digest", "nse-technical-analyst"]
 SERVICE_NAME = "nse-insights-service"
+FRAMEWORK_FILES = ["spawn.py", "SYSTEM_CAPABILITIES.md", "orchestrator_client.py", "create_agent.py"]
 EXCLUDES_COMMON = {"__pycache__", "runs", "logs", "venv", "session.json", ".DS_Store"}
 EXCLUDES_SERVICE = EXCLUDES_COMMON | {"node_modules", "dist"}
 EXCLUDES_WEB = {"node_modules"}
@@ -98,11 +99,11 @@ def copy_tree(src: Path, dst: Path, excludes: set[str], dry_run: bool) -> None:
 def patch_agent_runtime(agent_json_path: Path, runtime: str, dry_run: bool) -> None:
     if runtime == "keep":
         return
-    if not agent_json_path.exists():
-        raise FileNotFoundError(f"Missing agent.json: {agent_json_path}")
     if dry_run:
         print(f"[dry-run] set runtime={runtime} in {agent_json_path}")
         return
+    if not agent_json_path.exists():
+        raise FileNotFoundError(f"Missing agent.json: {agent_json_path}")
 
     data = json.loads(agent_json_path.read_text(encoding="utf-8"))
     data["runtime"] = runtime
@@ -118,6 +119,31 @@ def ensure_exec(path: Path, dry_run: bool) -> None:
         return
     mode = path.stat().st_mode
     path.chmod(mode | stat.S_IXUSR | stat.S_IXGRP)
+
+
+def bootstrap_framework(repo_root: Path, framework_root: Path, dry_run: bool) -> None:
+    src_dir = repo_root / "framework"
+    if not src_dir.exists():
+        raise FileNotFoundError(f"Missing bundled framework directory: {src_dir}")
+    if dry_run:
+        print(f"[dry-run] bootstrap framework files from {src_dir} -> {framework_root}")
+    else:
+        framework_root.mkdir(parents=True, exist_ok=True)
+        (framework_root / "agents").mkdir(parents=True, exist_ok=True)
+        (framework_root / "services").mkdir(parents=True, exist_ok=True)
+        (framework_root / "logs").mkdir(parents=True, exist_ok=True)
+
+    for rel in FRAMEWORK_FILES:
+        src = src_dir / rel
+        dst = framework_root / rel
+        if not src.exists():
+            raise FileNotFoundError(f"Missing bundled framework file: {src}")
+        if dry_run:
+            print(f"[dry-run] copy {src} -> {dst}")
+            continue
+        shutil.copy2(src, dst)
+        if dst.suffix == ".py":
+            ensure_exec(dst, dry_run=False)
 
 
 def main() -> int:
@@ -142,12 +168,10 @@ def main() -> int:
     print(f"Runtime override: {args.runtime}")
     print(f"Install service: {not args.skip_service}")
     if not spawn_py.exists():
-        print(
-            "WARNING: spawn.py not found in --framework-root. "
-            "Files will be copied, but they will not be discoverable by your agent runtime "
-            "unless this path is your actual agent-framework.",
-            file=sys.stderr,
-        )
+        print("spawn.py not found; bootstrapping bundled framework runtime...")
+        bootstrap_framework(repo_root, framework_root, args.dry_run)
+    else:
+        print("Detected existing framework runtime (spawn.py present).")
 
     for name in selected_agents:
         src = repo_root / "agents" / name
@@ -173,7 +197,7 @@ def main() -> int:
         print(f"Installed service: {SERVICE_NAME} -> {dst}")
 
     print("\nNext steps:")
-    print("1) Verify with: python3 <framework-root>/spawn.py --list-agents")
+    print(f"1) Verify with: python3 {framework_root}/spawn.py --list-agents")
     print("2) Run agent via spawn.py or system scripts.")
     print(
         "3) Registration model: agents are 'registered' by placing folders with agent.json "
