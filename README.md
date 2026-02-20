@@ -24,6 +24,11 @@ Three-part automation stack for Indian market monitoring:
 ./install.sh --runtime claude
 ```
 
+How registration works:
+- These agents are discovered by `spawn.py` from `<framework-root>/agents/*/agent.json`.
+- There is no separate global `claude`/`codex` agent registration command in this project.
+- So "install" means copying agent folders into the same `agent-framework` that your `spawn.py` uses.
+
 Examples:
 ```bash
 # Install with Codex runtime
@@ -35,6 +40,11 @@ Examples:
 # Custom framework location
 ./install.sh --framework-root /path/to/agent-framework --runtime keep
 ```
+
+macOS note:
+- If you run `./install.sh` on Mac, it will copy files to `~/capabilities/agent-framework` by default.
+- That only works if your real `spawn.py` and runtime live there.
+- If your framework is elsewhere, pass `--framework-root` explicitly.
 
 ### A) NSE News Digest
 ```bash

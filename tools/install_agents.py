@@ -135,11 +135,19 @@ def main() -> int:
 
     target_agents_dir = framework_root / "agents"
     target_services_dir = framework_root / "services"
+    spawn_py = framework_root / "spawn.py"
 
     print(f"Framework root: {framework_root}")
     print(f"Selected agents: {', '.join(selected_agents)}")
     print(f"Runtime override: {args.runtime}")
     print(f"Install service: {not args.skip_service}")
+    if not spawn_py.exists():
+        print(
+            "WARNING: spawn.py not found in --framework-root. "
+            "Files will be copied, but they will not be discoverable by your agent runtime "
+            "unless this path is your actual agent-framework.",
+            file=sys.stderr,
+        )
 
     for name in selected_agents:
         src = repo_root / "agents" / name
@@ -165,12 +173,16 @@ def main() -> int:
         print(f"Installed service: {SERVICE_NAME} -> {dst}")
 
     print("\nNext steps:")
-    print("1) Verify with: python3 spawn.py --list-agents")
+    print("1) Verify with: python3 <framework-root>/spawn.py --list-agents")
     print("2) Run agent via spawn.py or system scripts.")
+    print(
+        "3) Registration model: agents are 'registered' by placing folders with agent.json "
+        "inside <framework-root>/agents for spawn.py discovery (no separate global registry command)."
+    )
     if args.runtime == "claude":
-        print("3) Ensure Claude CLI is authenticated on this machine.")
+        print("4) Ensure Claude CLI is installed/authenticated on this machine.")
     elif args.runtime == "codex":
-        print("3) Ensure Codex CLI is authenticated on this machine.")
+        print("4) Ensure Codex CLI is installed/authenticated on this machine.")
     return 0
 
 
