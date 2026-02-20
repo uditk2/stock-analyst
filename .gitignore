@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+web/node_modules/
+dist/
+
+# Runtime artifacts
+runs/
+logs/
+*.log
+session.json
+
+# OS/editor
+.DS_Store
+.vscode/

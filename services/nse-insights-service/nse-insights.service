@@ -1,0 +1,23 @@
+[Unit]
+Description=NSE Insights Service (NestJS + shadcn UI)
+After=network-online.target
+Wants=network-online.target
+OnFailure=nse-insights-failure@%n.service
+StartLimitIntervalSec=180
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/home/azureuser/capabilities/agent-framework/services/nse-insights-service
+Environment=NODE_ENV=production
+Environment=PORT=8088
+Environment=RUNS_DIR=/home/azureuser/capabilities/agent-framework/agents/nse-technical-analyst/runs
+ExecStart=/bin/bash /home/azureuser/capabilities/agent-framework/services/nse-insights-service/run_service.sh
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/azureuser/capabilities/agent-framework/services/nse-insights-service/logs/service.log
+StandardError=append:/home/azureuser/capabilities/agent-framework/services/nse-insights-service/logs/service-error.log
+
+[Install]
+WantedBy=multi-user.target

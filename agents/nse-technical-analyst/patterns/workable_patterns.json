@@ -1,0 +1,114 @@
+[
+  {
+    "id": "BREAKOUT_52W",
+    "name": "52-Week Breakout",
+    "bias": "positive",
+    "description": "Close is near or above rolling 252-day high, indicating upside momentum.",
+    "rule_hint": "close >= 0.995 * rolling_252d_high"
+  },
+  {
+    "id": "BREAKDOWN_52W",
+    "name": "52-Week Breakdown",
+    "bias": "negative",
+    "description": "Close is near or below rolling 252-day low, indicating downside pressure.",
+    "rule_hint": "close <= 1.005 * rolling_252d_low"
+  },
+  {
+    "id": "SMA20_ABOVE_SMA50",
+    "name": "SMA20 Above SMA50",
+    "bias": "positive",
+    "description": "Short-term trend is above medium-term trend.",
+    "rule_hint": "sma20 > sma50"
+  },
+  {
+    "id": "SMA20_BELOW_SMA50",
+    "name": "SMA20 Below SMA50",
+    "bias": "negative",
+    "description": "Short-term trend is below medium-term trend.",
+    "rule_hint": "sma20 < sma50"
+  },
+  {
+    "id": "RSI_OVERBOUGHT",
+    "name": "RSI Overbought",
+    "bias": "negative",
+    "description": "RSI above 70 can indicate pullback risk.",
+    "rule_hint": "rsi14 > 70"
+  },
+  {
+    "id": "RSI_OVERSOLD",
+    "name": "RSI Oversold",
+    "bias": "positive",
+    "description": "RSI below 30 can indicate rebound potential.",
+    "rule_hint": "rsi14 < 30"
+  },
+  {
+    "id": "RANGE_TOP_ZONE",
+    "name": "Near 2Y Range High",
+    "bias": "negative",
+    "description": "Price in top decile of 2-year range may indicate exhaustion risk.",
+    "rule_hint": "range_position_pct >= 90"
+  },
+  {
+    "id": "RANGE_BOTTOM_ZONE",
+    "name": "Near 2Y Range Low",
+    "bias": "positive",
+    "description": "Price in bottom decile of 2-year range may indicate mean-reversion setup.",
+    "rule_hint": "range_position_pct <= 10"
+  },
+  {
+    "id": "HAMMER",
+    "name": "Hammer Candle",
+    "bias": "positive",
+    "description": "Long lower wick with small body, often signaling bullish reversal near lows.",
+    "rule_hint": "lower_shadow >= 2*body and near support"
+  },
+  {
+    "id": "INVERTED_HAMMER",
+    "name": "Inverted Hammer",
+    "bias": "positive",
+    "description": "Long upper wick with small body after decline, can signal reversal attempt.",
+    "rule_hint": "upper_shadow >= 2*body and near support"
+  },
+  {
+    "id": "DOUBLE_HAMMER",
+    "name": "Double Hammer",
+    "bias": "positive",
+    "description": "Two hammer-like candles near a similar low zone, indicating repeated demand.",
+    "rule_hint": "2 hammer candles in lookback with close lows"
+  },
+  {
+    "id": "DEAD_CAT_BOUNCE",
+    "name": "Dead Cat Bounce",
+    "bias": "negative",
+    "description": "Sharp decline followed by weak rebound while still below trend averages.",
+    "rule_hint": "20d drop + short rebound + below EMA trend"
+  },
+  {
+    "id": "BULLISH_ENGULFING",
+    "name": "Bullish Engulfing",
+    "bias": "positive",
+    "description": "Green candle body engulfs prior red body, often signaling bullish reversal.",
+    "rule_hint": "prev red + current green body engulfs prior body"
+  },
+  {
+    "id": "BEARISH_ENGULFING",
+    "name": "Bearish Engulfing",
+    "bias": "negative",
+    "description": "Red candle body engulfs prior green body, often signaling bearish reversal.",
+    "rule_hint": "prev green + current red body engulfs prior body"
+  },
+  {
+    "id": "FALLING_WEDGE",
+    "name": "Falling Wedge",
+    "bias": "positive",
+    "description": "Converging downward trendlines in highs/lows, often preceding upside break.",
+    "rule_hint": "high/low slopes down with convergence and improving trend"
+  },
+  {
+    "id": "RISING_WEDGE",
+    "name": "Rising Wedge",
+    "bias": "negative",
+    "description": "Converging upward trendlines in highs/lows, often preceding downside break.",
+    "rule_hint": "high/low slopes up with convergence and weakening trend"
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "news_sources": [
+    {
+      "name": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/business",
+      "domain": "timesofindia.indiatimes.com",
+      "category": "business",
+      "enabled": true
+    },
+    {
+      "name": "Economic Times",
+      "url": "https://economictimes.indiatimes.com/markets",
+      "domain": "economictimes.indiatimes.com",
+      "category": "business",
+      "enabled": true
+    },
+    {
+      "name": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/business",
+      "domain": "www.hindustantimes.com",
+      "category": "business",
+      "enabled": true
+    },
+    {
+      "name": "Reuters World",
+      "url": "https://www.reuters.com/world/",
+      "domain": "www.reuters.com",
+      "category": "geopolitical",
+      "enabled": true
+    },
+    {
+      "name": "Al Jazeera World",
+      "url": "https://www.aljazeera.com/news/",
+      "domain": "www.aljazeera.com",
+      "category": "geopolitical",
+      "enabled": true
+    },
+    {
+      "name": "Reuters Commodities",
+      "url": "https://www.reuters.com/markets/commodities/",
+      "domain": "www.reuters.com",
+      "category": "commodities",
+      "enabled": true
+    },
+    {
+      "name": "Economic Times Commodities",
+      "url": "https://economictimes.indiatimes.com/markets/commodities",
+      "domain": "economictimes.indiatimes.com",
+      "category": "commodities",
+      "enabled": true
+    }
+  ],
+  "report_sections": [
+    {
+      "title": "Business News",
+      "category": "business"
+    },
+    {
+      "title": "Geopolitical News",
+      "category": "geopolitical"
+    },
+    {
+      "title": "Commodity News",
+      "category": "commodities"
+    }
+  ],
+  "themes": {
+    "Markets": [
+      "nifty",
+      "sensex",
+      "stocks",
+      "share",
+      "market",
+      "trading",
+      "index"
+    ],
+    "Earnings": [
+      "profit",
+      "loss",
+      "results",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "earnings"
+    ],
+    "Macro Policy": [
+      "rbi",
+      "inflation",
+      "gdp",
+      "fiscal",
+      "budget",
+      "repo",
+      "policy"
+    ],
+    "Deals & IPO": [
+      "ipo",
+      "stake",
+      "acquisition",
+      "merger",
+      "deal",
+      "listing"
+    ],
+    "Commodities & FX": [
+      "oil",
+      "crude",
+      "gold",
+      "rupee",
+      "dollar",
+      "commodity"
+    ],
+    "Geopolitics": [
+      "war",
+      "sanctions",
+      "election",
+      "diplomatic",
+      "china",
+      "us",
+      "middle east"
+    ],
+    "Technology & AI": [
+      "ai",
+      "artificial intelligence",
+      "semiconductor",
+      "tech",
+      "cloud"
+    ]
+  },
+  "overlap_keywords": [
+    "ipo",
+    "rbi",
+    "earnings",
+    "inflation",
+    "nifty",
+    "rupee",
+    "oil",
+    "gold",
+    "sanctions"
+  ]
+}

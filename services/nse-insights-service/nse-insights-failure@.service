@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify orchestrator when %i fails
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -lc '/usr/bin/python3 /home/azureuser/capabilities/agent-framework/orchestrator_client.py send --from nse-insights-service --to master --message "nse-insights-service failure detected by systemd on unit %i. Auto-restart attempted. Check logs at /home/azureuser/capabilities/agent-framework/services/nse-insights-service/logs/"'

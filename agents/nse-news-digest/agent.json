@@ -1,0 +1,9 @@
+{
+  "name": "nse-news-digest",
+  "display_name": "Nse News Digest Agent",
+  "model": "claude-haiku-4-5-20251001",
+  "description": "Collects NSE daily news XML and business headlines from TOI/ET/HT, generates PDF insights, and sends to Telegram",
+  "permission_mode": "bypassPermissions",
+  "version": "1.0.0",
+  "created_at": "2026-02-20T08:40:23.505015+00:00"
+}
