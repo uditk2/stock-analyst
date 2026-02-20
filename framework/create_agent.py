@@ -32,6 +32,8 @@ VALID_MODELS = {
     "haiku": "claude-haiku-4-5-20251001",
     "sonnet": "claude-sonnet-4-5-20250929",
     "opus": "claude-opus-4-6",
+    "codex": "gpt-5.3-codex",
+    "gpt-5.3-codex": "gpt-5.3-codex",
     # Allow full model IDs too
 }
 
@@ -83,9 +85,19 @@ def normalize_model(model_str: str) -> str:
     return VALID_MODELS.get(model_str, model_str)
 
 
+def infer_runtime(runtime_choice: str, model_id: str) -> str:
+    """Resolve runtime from explicit flag or model heuristic."""
+    if runtime_choice in {"claude", "codex"}:
+        return runtime_choice
+    model_l = model_id.lower()
+    if model_l.startswith("gpt-") or "codex" in model_l:
+        return "codex"
+    return "claude"
+
+
 def create_agent(name: str, model: str, description: str,
                  capabilities: str = "", memory: str = "",
-                 force: bool = False) -> int:
+                 force: bool = False, runtime_choice: str = "auto") -> int:
     """Create a new agent directory with all required files."""
 
     # Validate name
@@ -103,6 +115,7 @@ def create_agent(name: str, model: str, description: str,
     agent_dir.mkdir(parents=True, exist_ok=True)
 
     model_id = normalize_model(model)
+    runtime = infer_runtime(runtime_choice, model_id)
     display_name = " ".join(word.capitalize() for word in name.replace("-", " ").replace("_", " ").split())
     now = datetime.now(timezone.utc).isoformat()
 
@@ -110,12 +123,21 @@ def create_agent(name: str, model: str, description: str,
     config = {
         "name": name,
         "display_name": f"{display_name} Agent",
+        "runtime": runtime,
         "model": model_id,
         "description": description,
         "permission_mode": "bypassPermissions",
         "version": "1.0.0",
         "created_at": now,
     }
+    if runtime == "codex":
+        config["mcp_servers"] = [
+            {
+                "name": "playwright",
+                "command": ["npx", "-y", "@playwright/mcp@latest"],
+                "startup_timeout_sec": 180,
+            }
+        ]
     (agent_dir / "agent.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
     # system-prompt.md
@@ -161,6 +183,7 @@ None.
     (agent_dir / "session.json").write_text('{"sessions": []}', encoding="utf-8")
 
     print(f"✓ Agent '{name}' created at {agent_dir}")
+    print(f"  Runtime:     {runtime}")
     print(f"  Model:       {model_id}")
     print(f"  Description: {description[:70]}")
     print()
@@ -186,13 +209,15 @@ Examples:
     --capabilities "Read Gmail inbox via localhost:8000, send Telegram digests" \\
     --memory "Gmail API at localhost:8000, Telegram via orchestrator_client.py"
 
-Model shortcuts: haiku, sonnet, opus
-Or use full model IDs like: claude-haiku-4-5-20251001
+Model shortcuts: haiku, sonnet, opus, codex
+Or use full model IDs like: claude-haiku-4-5-20251001 or gpt-5.3-codex
         """
     )
     parser.add_argument("--name", "-n", required=True, help="Agent slug (e.g. email-summarizer)")
     parser.add_argument("--model", "-m", default="claude-haiku-4-5-20251001",
-                        help="Model ID or shortcut (haiku/sonnet/opus)")
+                        help="Model ID or shortcut (haiku/sonnet/opus/codex)")
+    parser.add_argument("--runtime", choices=["auto", "claude", "codex"], default="auto",
+                        help="Agent runtime (auto infers from model)")
     parser.add_argument("--description", "-d", required=True, help="One-line agent description")
     parser.add_argument("--capabilities", "-c", default="",
                         help="Capabilities text for CAPABILITIES.md")
@@ -209,6 +234,7 @@ Or use full model IDs like: claude-haiku-4-5-20251001
         capabilities=args.capabilities,
         memory=args.memory,
         force=args.force,
+        runtime_choice=args.runtime,
     )
 
 

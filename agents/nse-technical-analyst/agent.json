@@ -1,7 +1,19 @@
 {
   "name": "nse-technical-analyst",
   "display_name": "Nse Technical Analyst Agent",
-  "model": "claude-haiku-4-5-20251001",
+  "runtime": "codex",
+  "model": "gpt-5.3-codex",
+  "mcp_servers": [
+    {
+      "name": "playwright",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "startup_timeout_sec": 180
+    }
+  ],
   "description": "Ingests daily news, estimates stock impact sentiment, intersects with NSE F&O stocks, runs technical analysis, and delivers PDF report",
   "permission_mode": "bypassPermissions",
   "version": "1.0.0",

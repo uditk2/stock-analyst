@@ -82,8 +82,16 @@ def load_agent_config(name: str) -> dict:
 
 
 def get_runtime(config: dict) -> str:
-    """Return runtime for an agent config."""
-    runtime = str(config.get("runtime", "claude")).strip().lower()
+    """Return runtime for an agent config, with backward-compatible inference."""
+    runtime_raw = config.get("runtime")
+    if runtime_raw is None or str(runtime_raw).strip() == "":
+        model = str(config.get("model", "")).strip().lower()
+        has_mcp = bool(config.get("mcp_servers"))
+        if has_mcp or model.startswith("gpt-") or "codex" in model:
+            return "codex"
+        return "claude"
+
+    runtime = str(runtime_raw).strip().lower()
     if runtime not in {"claude", "codex"}:
         raise ValueError(f"Unsupported runtime '{runtime}'. Expected 'claude' or 'codex'.")
     return runtime

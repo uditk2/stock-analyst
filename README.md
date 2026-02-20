@@ -44,6 +44,9 @@ Examples:
 ./install.sh --framework-root /path/to/agent-framework --runtime keep
 ```
 
+Codex runtime note:
+- `--runtime codex` sets agent `runtime` to `codex`, model to `gpt-5.3-codex`, and ensures a default Playwright MCP server entry in each installed `agent.json`.
+
 macOS note:
 - If you run `./install.sh` on Mac, default target is `~/capabilities/agent-framework`.
 - If that path has no framework runtime yet, installer will place bundled `spawn.py` + support files there.

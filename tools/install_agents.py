@@ -22,6 +22,13 @@ FRAMEWORK_FILES = ["spawn.py", "SYSTEM_CAPABILITIES.md", "orchestrator_client.py
 EXCLUDES_COMMON = {"__pycache__", "runs", "logs", "venv", "session.json", ".DS_Store"}
 EXCLUDES_SERVICE = EXCLUDES_COMMON | {"node_modules", "dist"}
 EXCLUDES_WEB = {"node_modules"}
+DEFAULT_CODEX_MCP_SERVERS = [
+    {
+        "name": "playwright",
+        "command": ["npx", "-y", "@playwright/mcp@latest"],
+        "startup_timeout_sec": 180,
+    }
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -109,6 +116,8 @@ def patch_agent_runtime(agent_json_path: Path, runtime: str, dry_run: bool) -> N
     data["runtime"] = runtime
     if runtime == "codex" and data.get("model", "").startswith("claude"):
         data["model"] = "gpt-5.3-codex"
+    if runtime == "codex" and not data.get("mcp_servers"):
+        data["mcp_servers"] = json.loads(json.dumps(DEFAULT_CODEX_MCP_SERVERS))
     if runtime == "claude" and data.get("model", "").startswith("gpt-"):
         data["model"] = "claude-haiku-4-5-20251001"
     agent_json_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
