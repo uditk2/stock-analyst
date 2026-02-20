@@ -17,6 +17,25 @@ Three-part automation stack for Indian market monitoring:
 
 ## Quick Start
 
+### Install Into `agent-framework` (for `spawn.py`)
+```bash
+# Default target: ~/capabilities/agent-framework
+# Runtime override options: keep | claude | codex
+./install.sh --runtime claude
+```
+
+Examples:
+```bash
+# Install with Codex runtime
+./install.sh --runtime codex
+
+# Install only agents (skip dashboard service)
+./install.sh --runtime claude --skip-service
+
+# Custom framework location
+./install.sh --framework-root /path/to/agent-framework --runtime keep
+```
+
 ### A) NSE News Digest
 ```bash
 cd agents/nse-news-digest
